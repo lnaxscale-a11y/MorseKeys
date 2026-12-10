@@ -161,7 +161,7 @@ public class MainActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(14), dp(8), dp(14), dp(14));
-        switch (cur) {
+        if (true) { all(page); } else switch (cur) {
             case 0: home(page); break;
             case 1: designs(page); break;
             case 2: backgrounds(page); break;
@@ -182,7 +182,6 @@ public class MainActivity extends Activity {
             t.setOnClickListener(v -> { cur = idx; render(); });
             nav.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
         }
-        root.addView(nav, new LinearLayout.LayoutParams(-1, -2));
         if (frame.getChildCount() > 1) frame.removeViewAt(1); frame.addView(root, new FrameLayout.LayoutParams(-1, -1));
         updateStatus();
     }
@@ -325,5 +324,12 @@ public class MainActivity extends Activity {
         t.addView(out, lp());
         t.addView(cp);
         p.addView(t, lp());
+    }
+
+    void all(LinearLayout p) {
+        home(p);
+        // KB
+        shape(p);
+        settings(p);
     }
 }
